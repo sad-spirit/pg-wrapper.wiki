@@ -1,5 +1,41 @@
 # Executing a query
 
+There are three ways to execute a query:
+* Call `\sad_spirit\pg_wrapper\Connection::execute()` with SQL string (this uses [`pg_query()`](http://php.net/manual/en/function.pg-query.php) internally)
+* Call `\sad_spirit\pg_wrapper\Connection::executeParams()` with SQL string containing placeholders (`$1`, `$2`, ...) and separate parameter values (this uses [`pg_query_params()`](http://php.net/manual/en/function.pg-query-params.php) internally)
+* Create an instance of `\sad_spirit\pg_wrapper\PreparedStatement` by calling `\sad_spirit\pg_wrapper\Connection::prepare()` with SQL string containing placeholders and then call `\sad_spirit\pg_wrapper\PreparedStatement::execute()` providing separate parameter values (this uses [`pg_prepare()`](http://php.net/manual/en/function.pg-prepare.php) and [`pg_execute()`](http://php.net/manual/en/function.pg-execute.php) internally)
+
+All of these return an instance of `\sad_spirit\pg_wrapper\ResultSet` for queries that return results or a number of affected rows otherwise.
+
+## Query parameters
+While it is possible to insert query parameters directly into SQL string
+```PHP
+$sql = 'select * from articles where article_title ~ ' . $connection->quote($titleFilter)
+       . ' or article_author = ' . $connection->quote($authorId);
+$res = $connection->execute($sql);
+```
+this approach may lead to security issues if `quote()` is not applied thoroughly. It is only recommended to use `\sad_spirit\pg_wrapper\Connection::execute()` for queries that do not have parameters.
+
+On the other hand using `prepare()` / `execute()` workflow may lead to performance issues with single queries:
+* `prepare()` and `execute()` require two round-trips to the database instead of one.
+* Query plan is created on `prepare()` stage and it obviously does not use information about parameter values. This may lead to sub-optimal plans being generated.
+
+So `prepare()` / `execute()` are best used for queries that are executed multiple times with different parameters.
+
+If a query contains parameters and will be executed only once the best approach is `executeParams()`:
+```PHP
+$res = $connection->executeParams(
+    'select * from articles where article_title ~ $1 or article_author = $2',
+    array($titleFilter, $authorId)
+);
+```
+This gives the benefits of previous approaches without their shortcomings:
+* Parameters are passed separately from query, this makes SQL injection far less likely.
+* Only one DB round-trip is required.
+* Parameters' values are used by planner when building the query plan.
+
+
+
 ## Specifying parameter types
 
 ## Specifying result column types

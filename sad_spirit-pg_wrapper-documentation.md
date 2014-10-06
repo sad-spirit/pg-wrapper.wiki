@@ -3,10 +3,10 @@ OO wrapper for PHP's pgsql extension providing conversion of complex DB types.
 
 ## Basic usage
 
-[Connecting to a DB](connecting)
-[Executing a query](query)
-[Working with a query result](result)
-[Transactions handling](transactions)
+[Connecting to a DB](connecting)<br />
+[Executing a query](query)<br />
+[Working with a query result](result)<br />
+[Transactions handling](transactions)<br />
 
 ## Main classes and interfaces
 

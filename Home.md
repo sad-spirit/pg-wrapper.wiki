@@ -3,20 +3,17 @@ OO wrapper for PHP's pgsql extension providing conversion of complex DB types.
 
 ## Basic usage
 
-[Connecting to a DB](connecting)<br />
-[Executing a query](query)<br />
-[Working with a query result](result)<br />
-[Transactions handling](transactions)<br />
+* [Connecting to a DB](connecting)
+* [Executing a query](query)
+* [Working with a query result](result)
+* [Transactions handling](transactions)
 
 ## Main classes and interfaces
 
-[Connection class](Connection)<br />
-[ResultSet class](ResultSet)<br />
-[PreparedStatement class](PreparedStatement)
-
-[TypeConverter interface](TypeConverter)<br />
-[TypeConverterFactory class](TypeConverterFactory)
-
-[MetadataCache interface](MetadataCache)
-
-[Exception classes](exceptions)
+* [Connection class](Connection)
+* [ResultSet class](ResultSet)
+* [PreparedStatement class](PreparedStatement)<br /><br />
+* [TypeConverter interface](TypeConverter)
+* [TypeConverterFactory class](TypeConverterFactory)<br /><br />
+* [MetadataCache interface](MetadataCache)<br /><br />
+* [Exception classes](exceptions)

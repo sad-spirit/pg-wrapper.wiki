@@ -37,6 +37,31 @@ This gives the benefits of previous approaches without their shortcomings:
 
 
 ## Specifying parameter types
+Query execution methods that accept parameters (`\sad_spirit\pg_wrapper\Connection::executeParams()` and `\sad_spirit\pg_wrapper\PreparedStatement::execute()`) also accept type specifications for these parameters:
+```PHP
+$result = $connection->executeParams(
+    'select * from articles where article_id = any($1::integer[])',
+    array(array(1, 2, 3)),
+    array('integer[]')
+);
+```
+`PreparedStatement` also accept type specifications for its `bindValue()` and `bindParam()` methods:
+```PHP
+$prepared = $connection->prepare(
+    'select * from articles where article_id = any($1::integer[])',
+);
+$prepared->bindValue(1, array(4, 5, 6), new ArrayConverter(new IntegerConverter()));
+```
+These type specifications are processed by an implementation of `TypeConverterFactory` set for `Connection` via `setTypeConverterFactory()` method. The default implementation (aptly named `\sad_spirit\pg_wrapper\converters\DefaultTypeConverterFactory`) will accept either of the following
+* `TypeConverter` instance. Its properties will be updated from current `Connection` object if needed (e.g. date and time converters will use [`DateStyle` setting](https://www.postgresql.org/docs/current/static/runtime-config-client.html#RUNTIME-CONFIG-CLIENT-FORMAT) of connected database). 
+* Type name as string. A minimal parser is implemented, so schema-qualified names like `'pg_catalog.int4'`, double-quoted identifiers like `'"CamelCaseType"'`, SQL standard names like `'CHARACTER VARYING'` will be understood.
+* Composite type specification as an array `'column' => 'column type specification'`
+* Type [`oid`](https://www.postgresql.org/docs/current/static/datatype-oid.html) as integer. This is used internally for converting query results and is a lot less useful for input types.
+
+It is not necessary to provide type information for every parameter: some may be skipped or type info omitted altogether. In this case an attempt will be made to guess which converter to use based on PHP variable type.
+
+As a rule of thumb: you *must* specify the type if the parameter is an array, as guessing will definitely fail. If the parameter is a scalar or an instance of known class then guessing will probably work.    
+
 
 ## Specifying result column types
 

@@ -22,5 +22,7 @@ It also contains classes representing PostgreSQL's complex types (geometric, ran
 * [ResultSet class](ResultSet)
 * [PreparedStatement class](PreparedStatement)<br /><br />
 * [TypeConverter interface](TypeConverter)
-* [TypeConverterFactory interface](TypeConverterFactory)<br /><br />
+  * [List of supported PostgreSQL types](types)  
+* [TypeConverterFactory interface](TypeConverterFactory)
+  * [DefaultTypeConverterFactory class](DefaultTypeConverterFactory)<br /><br />
 * [Exception classes](exceptions)

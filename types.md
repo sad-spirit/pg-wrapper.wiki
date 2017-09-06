@@ -1,5 +1,12 @@
 # Supported PostgreSQL types
 
+The following is a list of base type converters available via `DefaultTypeConverterFactory`. Note the following when reading the table:
+* `sad_spirit\pg_wrapper` namespace prefix is assumed in all relative class names.
+* "Compatible `array`" is an array that will be accepted by type's `createFromArray()` method.
+* Type names provided are PostgreSQL's internal, corresponding to rows in `pg_catalog.pg_type`. SQL-standard names are also understood.
+* `converters\containers\CompositeConverter`, `converters\containers\ArrayConverter`, and `converters\containers\RangeConverter` are used to convert composite, array, and range types, they are configured with instances of base type converters.
+* Built-in range types are only registered explicitly to be able to get the converter by name easily.
+
 Type names|TypeConverter implementation|`input()` returns|`output()` accepts
 ----------|----------------------------|-----------------|------------------
 `bool`|`converters\BooleanConverter`|`bool`|anything, PHP values evaluating to `false` and strings `'false'` and `'f'` are converted to `'f'`, everything else to `t`
@@ -29,7 +36,3 @@ Type names|TypeConverter implementation|`input()` returns|`output()` accepts
 `tsrange`|`converters\containers\RangeConverter` with `converters\datetime\TimeStampConverter`|--"--|--"--
 `tstzrange`|`converters\containers\RangeConverter` with `converters\datetime\TimeStampTzConverter`|--"--|--"--
 `hstore` (from `contrib/hstore` extension)|`converters\containers\HstoreConverter`|`array`|`array` or `object`
-
-* `sad_spirit\pg_wrapper` namespace prefix is assumed in all relative class names
-* "Compatible `array`" is an array that will be accepted by type's `createFromArray()` method
-* `converters\containers\CompositeConverter` and `converters\containers\ArrayConverter` are used to convert composite and array types, they are configured with instances of other converters

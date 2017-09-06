@@ -17,7 +17,7 @@ while (true) {
         array($id, $name)
     );
     if (0 < count($result)) {
-        return $result['id'];
+        return $result[0]['id'];
     }
 
     $connection->beginTransaction('try_insert');
@@ -28,12 +28,13 @@ while (true) {
             array($id, $name)
         );
         $this->connection->commit('try_insert');
-        return $result[0];
+        return $result[0]['id'];
 
     } catch (InvalidQueryException $e) {
         if ('23505' === $e->getSqlState()) { // code for unique_violation
             $connection->rollback('try_insert');
         } else {
+            $connection->rollback();
             throw $e;
         }
     }

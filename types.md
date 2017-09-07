@@ -2,14 +2,14 @@
 
 The following is a list of base type converters available via `DefaultTypeConverterFactory`. Note the following when reading the table:
 * `sad_spirit\pg_wrapper` namespace prefix is assumed in all relative class names.
-* "Compatible `array`" is an array that will be accepted by type's `createFromArray()` method.
-* Type names provided are PostgreSQL's internal, corresponding to rows in `pg_catalog.pg_type`. SQL-standard names are also understood.
+* "Compatible `array`" is an array that will be accepted by `createFromArray()` method of type's class.
+* Type names listed are PostgreSQL's internal, corresponding to rows in `pg_catalog.pg_type`. SQL-standard names are also understood.
 * `converters\containers\CompositeConverter`, `converters\containers\ArrayConverter`, and `converters\containers\RangeConverter` are used to convert composite, array, and range types, they are configured with instances of base type converters.
 * Built-in range types are only registered explicitly to be able to get the converter by name easily.
 
 Type names|TypeConverter implementation|`input()` returns|`output()` accepts
 ----------|----------------------------|-----------------|------------------
-`bool`|`converters\BooleanConverter`|`bool`|anything, PHP values evaluating to `false` and strings `'false'` and `'f'` are converted to `'f'`, everything else to `t`
+`bool`|`converters\BooleanConverter`|`bool`|anything, PHP values evaluating to `false` and strings `'false'` and `'f'` are converted to `'f'`, everything else to `'t'`
 `bytea`|`converters\ByteaConverter`|`string`|`string`
 `oid`, `cid`, `xid`, `int2`, `int4`, `int8`|`converters\IntegerConverter`|`int`, `string` if integer is out of range for PHP (e.g. `int8` type on 32-bit PHP)|numeric values
 `numeric`|`converters\NumericConverter`|`string`, to prevent loss of precision|numeric values
@@ -19,7 +19,7 @@ Type names|TypeConverter implementation|`input()` returns|`output()` accepts
 `timetz`|`converters\datetime\TimeTzConverter`|--"--| --"--
 `timestamp`|`converters\datetime\TimeStampConverter`|--"--| --"--
 `timestamptz`, `abstime`|`converters\datetime\TimeStampTzConverter`|--"--| --"--
-`interval`, `reltime`|`converters\datetime\IntervalConverter`|`types\DateInterval`|`string` (passed as is), `int`, `double` (treated as Unix timestamp), `\DateInterval`
+`interval`, `reltime`|`converters\datetime\IntervalConverter`|`types\DateInterval`|`string` (passed as is), `int`, `double` (treated as number of seconds), `\DateInterval`
 `cstring`, `text`, `char`, `varchar`, `bpchar`, `name`|`converters\StringConverter`|`string`|`string`
 `tid`|`converters\TidConverter`|`types\Tid`|`types\Tid` or compatible `array`
 `json`, `jsonb`|`converters\JSONConverter'`|usually an array|anything `json_encode()` can handle

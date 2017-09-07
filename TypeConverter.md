@@ -1,4 +1,4 @@
-= `TypeConverter` interface
+# `TypeConverter` interface
 
 Classes that convert values between PHP and PostgreSQL formats implement this interface.
 

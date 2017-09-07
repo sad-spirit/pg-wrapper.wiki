@@ -1,4 +1,4 @@
-= `TypeConverterFactory` interface
+# `TypeConverterFactory` interface
 
 Classes that create type converters implement this interface.
 
@@ -13,6 +13,8 @@ for the following reasons:
 * Schema information is not returned
 * Internally `pg_field_type` just loads the whole `pg_catalog.pg_type` data into memory on the first call and later
   searches it for type `oid`. We do the same in `DefaultTypeConverterFactory`, but load more info and allow caching of the resultant array.
+
+## Implementations
 
 The package contains two implementations of `TypeConverterFactory`: [`converters\DefaultTypeConverterFactory`](DefaultTypeConverterFactory) and
 `converters\StubTypeConverterFactory`, the latter just returns `converters\StubConverter` no matter what was requested and

@@ -1,6 +1,6 @@
 [Wiki home](Home)
 
-*Overview*
+#### Overview 
 
 [Connecting to a DB](connecting)
 
@@ -10,7 +10,7 @@
 
 [Transactions handling](transactions)
 
-*API docs*
+#### API docs
 
 [Connection class](Connection)
 
@@ -24,4 +24,4 @@
 [TypeConverterFactory interface](TypeConverterFactory)
 > [DefaultTypeConverterFactory class](DefaultTypeConverterFactory)
 
-* [Exception classes](exceptions)
+[Exception classes](exceptions)

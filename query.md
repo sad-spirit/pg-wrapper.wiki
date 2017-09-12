@@ -20,7 +20,7 @@ On the other hand using `prepare()` / `execute()` workflow may lead to performan
 * `prepare()` and `execute()` require two round-trips to the database instead of one.
 * On pre-9.2 PostgreSQL the query plan is created on `prepare()` stage and it does not use information about parameter values, this can obviously lead to sub-optimal plans being generated. On PostgreSQL 9.2+ this is less of an issue as prepared statements may use parameter values.
 
-So `prepare()` / `execute()` are best used for queries that are executed multiple times with different parameters, especially for complex queries those where time spent on parsing / planning stage is substantial.
+So `prepare()` / `execute()` are best used for queries that are executed multiple times with different parameters, especially for complex queries where time spent on parsing / planning stage is substantial.
 
 If a query contains parameters and will be executed only once the best approach is `executeParams()`:
 ```PHP

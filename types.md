@@ -22,7 +22,7 @@ Type names|TypeConverter implementation|`input()` returns|`output()` accepts
 `interval`, `reltime`|`converters\datetime\IntervalConverter`|`types\DateInterval`|`string` (passed as is), `int`, `double` (treated as number of seconds), `\DateInterval`
 `cstring`, `text`, `char`, `varchar`, `bpchar`, `name`|`converters\StringConverter`|`string`|`string`
 `tid`|`converters\TidConverter`|`types\Tid`|`types\Tid` or compatible `array`
-`json`, `jsonb`|`converters\JSONConverter'`|usually an array|anything `json_encode()` can handle
+`json`, `jsonb`|`converters\JSONConverter`|usually an array|anything `json_encode()` can handle
 `point`|`converters\geometric\PointConverter`|`types\Point`|`types\Point` or compatible `array`
 `circle`|`converters\geometric\CircleConverter`|`types\Circle`|`types\Circle` or compatible `array`
 `line`|`converters\geometric\LineConverter`|`types\Line`|`types\Line` or compatible `array`

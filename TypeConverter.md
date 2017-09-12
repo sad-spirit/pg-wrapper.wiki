@@ -12,3 +12,11 @@ PostgreSQL does not enforce a number of dimensions for an array type, so an arra
 legitimately have any number of dimensions. If the array's base type can also be represented by PHP array (e.g. geometric types), 
 then number returned by `dimensions()` will help to understand where base type array ends and "outer" array begins.
 
+## `ConnectionAware` interface
+
+`TypeConverter` implementations whose behaviour may change based on connection properties (e.g. connected server version) should implement this interface, defining one additional method
+* `setConnectionResource(resource $resource)` - Sets the connection resource this converter works with
+
+This inteface is currently implemented by
+ * `ByteaConverter` to check whether the connected server supports `'hex'` encoding for bytea type input,
+ * date and time converters to check server's `DateStyle` setting.

@@ -17,5 +17,8 @@ for the following reasons:
 ## Implementations
 
 The package contains two implementations of `TypeConverterFactory`: [`converters\DefaultTypeConverterFactory`](DefaultTypeConverterFactory) and
-`converters\StubTypeConverterFactory`, the latter just returns `converters\StubConverter` no matter what was requested and
-can be used to essentially disable type conversion, making package behave like stock `pgsql` extension.
+`converters\StubTypeConverterFactory`. `getConverter()` method of the latter will return
+* `$type`, if it is an instance of `TypeConverter`. It will be configured with current `Connection` if it implements `ConnectionAware`.  
+* An instance of `converters\StubConverter` if `$type` is anything else. 
+
+This can be used to essentially disable type conversion, making package behave like stock `pgsql` extension.

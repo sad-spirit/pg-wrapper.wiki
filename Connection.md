@@ -7,7 +7,7 @@ Constructor `__construct(string $connectionString, bool $lazy = true)` accepts a
 ## Connection related methods
 
 * `connect(): $this` - Explicitly [connects to the database](connecting). The method will be called implicitly if the connection is needed. Throws `ConnectionException` if connecting fails.
-* `disconnect()` - Disconnects from the database.
+* `disconnect(): $this` - Disconnects from the database.
 * `isConnected(): bool` - Checks whether the connection was made.
 * `getResource(): resource` - Returns database connection resource. Will call `connect()` if not connected yet.
 * `getConnectionId(): string` - Returns a unique identifier for connection. The identifier is based on connection string and is used by `DefaultTypeConverterFactory` as cache key prefix for connection-related data. May be used for cache invalidation as well.
@@ -25,9 +25,9 @@ Constructor `__construct(string $connectionString, bool $lazy = true)` accepts a
 
 An [overview of query execution](query) details the benefits/drawbacks of these methods. All of the methods throw an `InvalidQueryException` if execution fails.
 
-* `execute(string $sql, array $types = array()): ResultSet|int` - Executes a given query. For queries that return rows this method returns a [`ResultSet` object](ResultSet), for data modification queries it returns the number of affected rows. `$types` information is passed to `ResultSet` and overrides automatically determined types.
-* `executeParams(string $sql, array $params, array $inputTypes = array(), array $outputTypes = array()): ResultSet|int` - Executes a given query with the ability to pass parameters separately. The query should contain positional placeholders `$1`, `$2`, … that will be replaced by `$params` on execution. `$inputTypes` specify the types for query parameters, `$outputTypes` information will be passed to `ResultSet`.
-* `prepare(string $query, array $types = array()): PreparedStatement` - Prepares the given query for execution, returning a [`PreparedStatement` object](PreparedStatement). As above, the query should contain positional placeholders, `$types` specify types for them.
+* `execute(string $sql, array $resultTypes = array()): ResultSet|int` - Executes a given query. For queries that return rows this method returns a [`ResultSet` object](ResultSet), for data modification queries it returns the number of affected rows. `$resultTypes` information is passed to `ResultSet` and overrides automatically determined types.
+* `executeParams(string $sql, array $params, array $paramTypes = array(), array $resultTypes = array()): ResultSet|int` - Executes a given query with the ability to pass parameters separately. The query should contain positional placeholders `$1`, `$2`, … that will be replaced by `$params` on execution. `$paramTypes` specify the types for query parameters, `$resultTypes` information will be passed to `ResultSet`.
+* `prepare(string $query, array $paramTypes = array()): PreparedStatement` - Prepares the given query for execution, returning a [`PreparedStatement` object](PreparedStatement). As above, the query should contain positional placeholders, `$paramTypes` specify types for them.
 
 
 ## Transaction related methods

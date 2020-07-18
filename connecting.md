@@ -25,3 +25,6 @@ bool(true)
 The connection will be automatically closed once `$connection` instance is destroyed.
 
 You can also explicitly call `connect()` and `disconnect()` methods of `Connection` instance if needed.
+
+> Note: connection will only be established automatically the first time it is needed. Once `disconnect()` was performed,
+> it will require an explicit `connect()` to re-establish the connection.

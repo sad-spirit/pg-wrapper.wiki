@@ -14,10 +14,10 @@ foreach ($result as $row) {
 ```
 Note that `ArrayAccess` is implemented read-only for obvious reasons, so trying to do something like
 ```PHP
-$result[0] = array('foo', 'bar');
+$result[0] = ['foo', 'bar'];
 unset($result[1]);
 ``` 
-will result in an `Exception`.
+will cause a `BadMethodCallException`.
 
 ## Row format
 
@@ -25,7 +25,7 @@ The following methods are available to configure the returned rows: `setMode()` 
 ```PHP
 $result = $connection->executeParams(
     'select article_id, article_title from articles where article_id = $1',
-    array(13)
+    [13]
 );
 
 $result->setMode(PGSQL_ASSOC);
@@ -52,7 +52,7 @@ array(2) {
 The latter accepts a type specification so that a field would be properly converted:
 ```PHP
 $composite = $conn->execute("select ROW('fuzzy dice', 42, 1.99) as needstype");
-$composite->setType('needstype', array('text', 'int4', 'float8'));
+$composite->setType('needstype', ['text', 'int4', 'float8']);
 var_dump($composite[0]['needstype']);
 ```
 
@@ -75,7 +75,7 @@ Helper methods `fetchAll()` and `fetchColumn()` allow getting the whole result o
 ```PHP
 $result = $connection->execute('select article_id, article_title from articles order by article_id');
 var_dump($result->fetchAll());
-var_dump($result->fetchColumn('article_title');
+var_dump($result->fetchColumn('article_title'));
 ```
 will output
 ```

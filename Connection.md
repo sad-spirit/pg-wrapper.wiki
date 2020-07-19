@@ -4,7 +4,7 @@ This is the main class, wrapping around pgsql connection resource and providing 
 
 Constructor `__construct(string $connectionString, bool $lazy = true)` accepts a string suitable for [`pg_connect()`](http://www.php.net/manual-lookup.php?pattern=pg_connect). The second parameter `$lazy` controls whether to open the connection immediately (`$lazy = false`) or postpone connecting until needed (`$lazy = true`, the default).
 
-## Connection related methods
+## Connection methods
 
 * `connect(): $this` - Explicitly [connects to the database](connecting). The method will be called implicitly if the connection is needed. Throws `ConnectionException` if connecting fails.
 * `disconnect(): $this` - Disconnects from the database.
@@ -12,14 +12,14 @@ Constructor `__construct(string $connectionString, bool $lazy = true)` accepts a
 * `getResource(): resource` - Returns database connection resource. Will call `connect()` if not connected yet.
 * `getConnectionId(): string` - Returns a unique identifier for connection. The identifier is based on connection string and is used by `DefaultTypeConverterFactory` as cache key prefix for connection-related data. May be used for cache invalidation as well.
 
-## Type conversion related methods
+## Type conversion methods
 
 * `getTypeConverterFactory(): TypeConverterFactory` - Returns [the factory object](TypeConverterFactory) for converters to and from PostreSQL representation. If one was not set explicitly, creates and sets an instance of [`DefaultTypeConverterFactory`](DefaultTypeConverterFactory).
 * `setTypeConverterFactory(TypeConverterFactory $factory): $this` - Sets the factory object for converters to and from PostgreSQL types.
 * `getTypeConverter(mixed $type): TypeConverter` - Returns [type converter](TypeConverter) for the given [database type](types). This is a shorthand for `$this->getTypeConverterFactory()->getConverter($type)` and accepts the same parameters as the latter.
-* `guessOutputFormat(mixed $value): null|string` - Tries to guess an output converter for PHP variable (based on type) and return its native string representation. Will throw `TypeConversionException` if unable to guess.
-* `quote(mixed $value, mixed $type = null): string` - Quotes a value for inclusion in query, taking connection encoding into account. This is only needed when building a query by hand, `$sql .= 'WHERE foo = ' . $connection->quote($foo);`
+* `quote(mixed $value, mixed $type = null): string` - Quotes a value for inclusion in a query, taking connection encoding into account. This is only needed when building a query by hand, `$sql .= 'WHERE foo = ' . $connection->quote($foo);`
   That way of building queries is not recommended, use any of the methods that allow passing parameters separately from query.
+* `quoteIdentifier(string $identifier): string` - Quotes an identifier (e.g. table or column name) for inclusion in a query.
 
 ## Query execution methods
 
@@ -30,14 +30,29 @@ An [overview of query execution](query) details the benefits/drawbacks of these 
 * `prepare(string $query, array $paramTypes = array()): PreparedStatement` - Prepares the given query for execution, returning a [`PreparedStatement` object](PreparedStatement). As above, the query should contain positional placeholders, `$paramTypes` specify types for them.
 
 
-## Transaction related methods
+## Transaction methods
 
-A [non-trivial usage example](transactions) is available.  
+Using [`atomic()` method described on a separate page](transactions) is recommended.  
 
-* `beginTransaction(string $savepoint = null): $this` - Starts a transaction or sets a savepoint. Throws a `RuntimeException` if trying to create a savepoint outside the transaction block.
-* `commit(string $savepoint = null): $this` - Commits a transaction or releases a savepoint. Throws a `RuntimeException` if trying to release a savepoint outside the transaction block. Calling `commit()` and `rollback()` without an argument is a no-op if a transaction was not started.
-* `rollback(string $savepoint = null): $this` - Rolls back changes done during a transaction or since a specific savepoint. Throws a `RuntimeException` if trying to roll back to a savepoint outside the transaction block.
+* `atomic(callable $callback, bool $savepoint = false): mixed` - Runs a given function atomically
+* `beginTransaction(string $savepoint = null): $this` - Begins a transaction. Throws a `BadMethodCallException` if called inside `atomic()`.
+* `commit(string $savepoint = null): $this` - Commits a transaction. Throws a `BadMethodCallException` if called inside `atomic()`.
+* `rollback(string $savepoint = null): $this` - Rolls back changes done during a transaction. Throws a `BadMethodCallException` if called inside `atomic()`.
 * `inTransaction(): bool` - Checks whether a transaction is currently open.
+* `createSavepoint(string $savepoint): $this` - Creates a savepoint. Throws a `RuntimeException` if trying to create a savepoint outside the transaction block.
+* `releaseSavepoint(string $savepoint): $this` - releases a savepoint. Throws a `RuntimeException` if trying to release a savepoint outside the transaction block.
+* `rollbackToSavepoint(string $savepoint): $this` - Rolls back changes done since a specific savepoint. Throws a `RuntimeException` if trying to roll back to a savepoint outside the transaction block.
+
+The following methods are related to `atomic()`:
+* `onCommit(callable $callback): $this` - Registers a callback that will execute when the transaction is committed. Throws a `BadMethodCallException` if called outside `atomic()`.
+* `onRollback(callable $callback): $this` - Registers a callback that will execute when the transaction is rolled back. Throws a `BadMethodCallException` if called outside `atomic()`.
+* `setNeedsRollback(bool $needsRollback): $this` - Sets/resets the `$needsRollback` flag for the current transaction. 
+  If this flag is set, then the only possible outcome for the current transaction is `rollback()`, attempts to perform
+  other queries will cause exceptions. `atomic()` uses this flag internally to signal to the outer call that the inner 
+  call failed. This method should only be used when doing some custom error handling in `atomic()`
+  and will raise a `BadMethodCallException` if used outside.
+* `needsRollback(): bool` - Returns the `$needsRollback` flag
+* `checkRollbackNotNeeded(): void` - Throws an exception if `$needsRollback` flag is set
 
 
 ## Cache related methods

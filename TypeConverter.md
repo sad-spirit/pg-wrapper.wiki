@@ -17,6 +17,4 @@ then number returned by `dimensions()` will help to understand where base type a
 `TypeConverter` implementations whose behaviour may change based on connection properties (e.g. connected server version) should implement this interface, defining one additional method
 * `setConnectionResource(resource $resource)` - Sets the connection resource this converter works with
 
-This inteface is currently implemented by
- * `ByteaConverter` to check whether the connected server supports `'hex'` encoding for bytea type input,
- * date and time converters to check server's `DateStyle` setting.
+Date and time converters currently implement this interface to check server's `DateStyle` setting.

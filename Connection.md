@@ -16,14 +16,14 @@ Constructor `__construct(string $connectionString, bool $lazy = true)` accepts a
 
 * `getTypeConverterFactory(): TypeConverterFactory` - Returns [the factory object](TypeConverterFactory) for converters to and from PostreSQL representation. If one was not set explicitly, creates and sets an instance of [`DefaultTypeConverterFactory`](DefaultTypeConverterFactory).
 * `setTypeConverterFactory(TypeConverterFactory $factory): $this` - Sets the factory object for converters to and from PostgreSQL types.
-* `getTypeConverter(mixed $type): TypeConverter` - Returns [type converter](TypeConverter) for the given [database type](types). This is a shorthand for `$this->getTypeConverterFactory()->getConverter($type)` and accepts the same parameters as the latter.
+* `getTypeConverter(mixed $type): TypeConverter` - Returns [type converter](TypeConverter) for the given [database type](types). This is a shorthand for `$this->getTypeConverterFactory()->getConverterForTypeSpecification($type)` and accepts the same parameters as the latter.
 * `quote(mixed $value, mixed $type = null): string` - Quotes a value for inclusion in a query, taking connection encoding into account. This is only needed when building a query by hand, `$sql .= 'WHERE foo = ' . $connection->quote($foo);`
   That way of building queries is not recommended, use any of the methods that allow passing parameters separately from query.
 * `quoteIdentifier(string $identifier): string` - Quotes an identifier (e.g. table or column name) for inclusion in a query.
 
 ## Query execution methods
 
-An [overview of query execution](query) details the benefits/drawbacks of these methods. All of the methods throw an `InvalidQueryException` if execution fails.
+An [overview of query execution](query) details the benefits/drawbacks of these methods. All of the methods throw a [`ServerException`](exceptions) if execution fails or `ConnectionException` if connection is lost.
 
 * `execute(string $sql, array $resultTypes = array()): ResultSet|int` - Executes a given query. For queries that return rows this method returns a [`ResultSet` object](ResultSet), for data modification queries it returns the number of affected rows. `$resultTypes` information is passed to `ResultSet` and overrides automatically determined types.
 * `executeParams(string $sql, array $params, array $paramTypes = array(), array $resultTypes = array()): ResultSet|int` - Executes a given query with the ability to pass parameters separately. The query should contain positional placeholders `$1`, `$2`, … that will be replaced by `$params` on execution. `$paramTypes` specify the types for query parameters, `$resultTypes` information will be passed to `ResultSet`.

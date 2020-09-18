@@ -14,7 +14,7 @@ Type names|TypeConverter implementation|`input()` returns|`output()` accepts
 `oid`, `cid`, `xid`, `int2`, `int4`, `int8`|`converters\IntegerConverter`|`int`, `string` if integer is out of range for PHP (e.g. `int8` type on 32-bit PHP)|numeric values
 `numeric`|`converters\NumericConverter`|`string`, to prevent loss of precision|numeric values
 `float4`, `float8`, `money`|`converters\FloatConverter`|`double`|numeric values
-`date`|`converters\datetime\DateConverter`|`\DateTime`|`string` (passed as is), `int` (treated as Unix timestamp), `\DateTime`
+`date`|`converters\datetime\DateConverter`|`\DateTimeImmutable`|`string` (passed as is), `int` (treated as Unix timestamp), `\DateTimeInterface`
 `time`|`converters\datetime\TimeConverter`|--"--| --"--
 `timetz`|`converters\datetime\TimeTzConverter`|--"--| --"--
 `timestamp`|`converters\datetime\TimeStampConverter`|--"--| --"--

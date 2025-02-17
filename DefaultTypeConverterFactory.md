@@ -1,5 +1,8 @@
 # `DefaultTypeConverterFactory` class
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-wrapper.readthedocs.io](https://pg-wrapper.readthedocs.io/)
+
 This is the default implementation of [`TypeConverterFactory` interface](TypeConverterFactory). Its instance is automatically added to a `Connection` unless `setTypeConverterFactory()` is explicitly used.
 
 In addition to methods defined in the above interface, the following public methods are available:

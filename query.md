@@ -1,5 +1,8 @@
 # Executing a query
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-wrapper.readthedocs.io](https://pg-wrapper.readthedocs.io/)
+
 There are three ways to execute a query:
 * Call `\sad_spirit\pg_wrapper\Connection::execute()` with SQL string (this uses [`pg_query()`](http://php.net/manual/en/function.pg-query.php) internally)
 * Call `\sad_spirit\pg_wrapper\Connection::executeParams()` with SQL string containing placeholders (`$1`, `$2`, ...) and separate parameter values (this uses [`pg_query_params()`](http://php.net/manual/en/function.pg-query-params.php) internally)

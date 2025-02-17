@@ -1,5 +1,8 @@
 # Transactions
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-wrapper.readthedocs.io](https://pg-wrapper.readthedocs.io/)
+
 `Connection` class has usual methods for controlling transactions and savepoints: `beginTransaction()`, `commit()`, 
 `rollback()`, `inTransaction()`, `createSavepoint()`, `releaseSavepoint()`, `rollbackToSavepoint()`. It also provides a convenience method for running a callable atomically, reducing the need for boilerplate 
 code that deals with opening and closing transactions:

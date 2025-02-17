@@ -1,5 +1,8 @@
 # `Connection` class
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-wrapper.readthedocs.io](https://pg-wrapper.readthedocs.io/)
+
 This is the main class, wrapping around pgsql connection resource and providing methods to run queries on it.
 
 Constructor `__construct(string $connectionString, bool $lazy = true)` accepts a string suitable for [`pg_connect()`](http://www.php.net/manual-lookup.php?pattern=pg_connect). The second parameter `$lazy` controls whether to open the connection immediately (`$lazy = false`) or postpone connecting until needed (`$lazy = true`, the default).

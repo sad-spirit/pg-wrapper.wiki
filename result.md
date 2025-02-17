@@ -1,5 +1,8 @@
 # Working with a query result
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-wrapper.readthedocs.io](https://pg-wrapper.readthedocs.io/)
+
 If a query executed by any of the available methods returns rows then that method will return an instance of `\sad_spirit\pg_wrapper\ResultSet`.
 
 The class implements [`Iterator`](http://www.php.net/manual-lookup.php?pattern=Iterator), [`Countable`](http://www.php.net/manual-lookup.php?pattern=Countable), and [`ArrayAccess`](http://www.php.net/manual-lookup.php?pattern=ArrayAccess) SPL interfaces which allows easy iteration over the query result and access to specific rows:

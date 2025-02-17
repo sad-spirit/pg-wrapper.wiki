@@ -1,5 +1,8 @@
 # `ResultSet` class
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-wrapper.readthedocs.io](https://pg-wrapper.readthedocs.io/)
+
 This class is a wrapper around pgsql result resource. An instance of it is returned by `Connection::execute()`, `Connection::executeParams()`, `PreparedStatement::execute()` if the executed query returned rows. This instance receives the implementation of [`TypeConverterFactory`](TypeConverterFactory) used by the `Connection` executing the query and uses it to convert strings in query result to PHP native types.
 
 [Usage examples](result) for query results. 

@@ -1,5 +1,8 @@
 # `TypeConverter` interface
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-wrapper.readthedocs.io](https://pg-wrapper.readthedocs.io/)
+
 Classes that convert values between PHP and PostgreSQL formats implement this interface.
 
 It defines three methods:

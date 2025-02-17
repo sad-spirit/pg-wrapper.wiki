@@ -1,5 +1,8 @@
 # Connecting to a DB
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-wrapper.readthedocs.io](https://pg-wrapper.readthedocs.io/) 
+
 Connection to a PostgreSQL database is represented by an instance of `sad_spirit\pg_wrapper\Connection`. Its constructor accepts a connection string suitable for [`pg_connect()`](http://www.php.net/manual/en/function.pg-connect.php):
 
 ```PHP

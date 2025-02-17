@@ -1,5 +1,8 @@
 # `PreparedStatement` class
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-wrapper.readthedocs.io](https://pg-wrapper.readthedocs.io/)
+
 An instance of this class is returned by `\sad_spirit\pg_wrapper\Connection::prepare()`. It prepares a query via [`pg_prepare()`](http://www.php.net/manual-lookup.php?pattern=pg_prepare) and executes it later using [`pg_execute()`](http://www.php.net/manual-lookup.php?pattern=pg_execute).
 
 `PreparedStatement` has the following public methods:
